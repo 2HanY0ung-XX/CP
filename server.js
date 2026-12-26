@@ -51,7 +51,7 @@ app.post('/chat',limit(20,6e4),async(req,res)=>{
   send({conversationId:c.id});
   let answer='';
   try{
-    const r=await fetch(`${env.AI_BASE_URL.replace(/\/$/,'')}/chat/completions`,{method:'POST',signal:ctrl.signal,headers:{Authorization:`Bearer ${env.AI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({model:env.AI_MODEL,messages,stream:true})});
+    const r=await fetch(`${env.AI_BASE_URL.replace(/\/$/,'')}/chat/completions`,{method:'POST',signal:ctrl.signal,headers:{Authorization:`Bearer ${env.AI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({model:env.AI_MODEL,messages,stream:true,reasoning_effort:'low'})});
     if(!r.ok) throw new Error(`AI API ${r.status}: ${(await r.text()).slice(0,300)}`);
     let buf='';const dec=new TextDecoder();
     for await(const chunk of r.body){
