@@ -50,6 +50,8 @@ app.post('/chat',limit(20,6e4),async(req,res)=>{
   const send=o=>res.write(`data: ${JSON.stringify(o)}\n\n`);
   send({conversationId:c.id});
   let answer='';
+  const t0=Date.now();let first=0;
+  const sec=t=>((t-t0)/1000).toFixed(1);
   try{
     const r=await fetch(`${env.AI_BASE_URL.replace(/\/$/,'')}/chat/completions`,{method:'POST',signal:ctrl.signal,headers:{Authorization:`Bearer ${env.AI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({model:env.AI_MODEL,messages,stream:true,reasoning_effort:'low'})});
     if(!r.ok) throw new Error(`AI API ${r.status}: ${(await r.text()).slice(0,300)}`);
@@ -59,9 +61,10 @@ app.post('/chat',limit(20,6e4),async(req,res)=>{
       for(const l of lines){
         if(!l.startsWith('data:')||l.includes('[DONE]'))continue;
         const d=JSON.parse(l.slice(5)).choices?.[0]?.delta?.content;
-        if(d){answer+=d;send({delta:d})}
+        if(d){first||=Date.now();answer+=d;send({delta:d})}
       }
     }
+    if(answer) send({delta:`\n\n*첫 글자 ${sec(first)}초, 전체 ${sec(Date.now())}초*`});
   }catch(e){console.error(e);send({error:'AI 응답에 실패했습니다.'})}
   if(answer){
     if(old) await q('DELETE FROM messages WHERE id=$1',[old.id]);
