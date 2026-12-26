@@ -1,0 +1,21 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' https://cdn.jsdelivr.net;style-src 'self' 'unsafe-inline';connect-src 'self';img-src https: data:">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CAMPUS AI</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Segoe UI","Malgun Gothic",sans-serif;color:#1F2937;background:#fff;height:100dvh}
+[hidden]{display:none!important}input,textarea,select,button{font:inherit;border:1px solid #E5E7EB;border-radius:8px;padding:8px 12px}
+button{cursor:pointer;background:#fff}.go{background:#10B981;border-color:#10B981;color:#fff}
+#auth{max-width:340px;margin:12vh auto;display:grid;gap:10px}#app{display:flex;height:100%}
+aside{width:240px;background:#ECFDF5;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.conv{display:flex;gap:4px}.conv button{border:0;background:none;padding:4px}.conv .t{flex:1;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+main{flex:1;display:flex;flex-direction:column;min-width:0}header{display:flex;gap:8px;padding:10px;border-bottom:1px solid #E5E7EB}header input{flex:1}
+#log{flex:1;overflow:auto;padding:20px max(20px,calc(50% - 370px))}.user{background:#ECFDF5;border-radius:12px;padding:2px 14px;margin-left:15%}
+pre{background:#1F2937;color:#fff;padding:12px;border-radius:8px;overflow:auto}img{max-width:100%}
+footer{display:flex;gap:8px;padding:12px}textarea{flex:1;resize:none}#note{color:#b91c1c;padding:0 12px;margin:0}@media(max-width:700px){#app{flex-direction:column}aside{width:100%;max-height:28%;flex:none}main{min-height:0}header{flex-wrap:wrap}.user{margin-left:5%}#log{padding:12px}footer{flex-wrap:wrap}textarea{flex:1 0 100%}}</style>
+<div id="auth"><h1>CAMPUS AI</h1><input id="server" hidden placeholder="서버 주소 (https://….onrender.com)"><input id="email" type="email" placeholder="이메일"><input id="pw" type="password" placeholder="비밀번호 (8자 이상)">
+<button class="go" id="login">로그인</button><button id="register">회원가입</button><p id="authNote"></p></div>
+<div id="app" hidden><aside><button class="go" id="new">새 대화</button><button id="gallery">이미지 기록</button><div id="list" style="flex:1"></div><small id="me"></small><button id="logout">로그아웃</button></aside>
+<main><header><select id="mode"><option value="chat">대화</option><option value="code">코딩</option><option value="image">이미지 생성</option></select>
+<select id="size" hidden><option value="1024x1024">정사각 1:1</option><option value="1536x1024">가로 3:2</option><option value="1024x1536">세로 2:3</option></select>
+<input id="system" placeholder="시스템 프롬프트 (선택)"></header><div id="log"></div><p id="note"></p>
+<footer><textarea id="text" rows="2" placeholder="메시지 입력 (Shift+Enter 줄바꿈)"></textarea><button id="regen">다시 생성</button><button class="go" id="send">보내기</button></footer></main></div>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script><script src="app.js"></script></html>
